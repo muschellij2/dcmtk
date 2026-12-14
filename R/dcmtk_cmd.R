@@ -11,6 +11,8 @@
 #' @param run (logical) should the command be executed?
 #' @param ... additional arguments passed to \code{\link{system}}.
 #'
+#' @template requires
+#' @templateVar cmd cmd
 #' @return Result from system command, depends if intern is
 #' \code{TRUE} or \code{FALSE}.
 #'

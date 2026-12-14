@@ -13,11 +13,19 @@ check_dcmtk_cmd(cmd)
 \item{cmd}{DCMTK command name}
 }
 \value{
-Logical \code{TRUE} if command is available.
+\code{have_dcmtk_cmd}: logical \code{TRUE} if command is available.
+\code{check_dcmtk_cmd}: invisible \code{NULL}, or an error.
 }
 \description{
-Uses \code{Sys.which} to check if command is in the PATH.
+\code{have_dcmtk_cmd} checks if a DCMTK command can be
+found (see \code{\link{dcmtk_cmd_path}} for where the package looks).
+\code{check_dcmtk_cmd} throws an error, with installation instructions,
+if it cannot.
 }
 \examples{
 have_dcmtk_cmd("dcmodify")
+}
+\seealso{
+\code{\link{have_dcmtk}}, \code{\link{dcmtk_sitrep}},
+\code{\link{dcmtk_install_instructions}}
 }

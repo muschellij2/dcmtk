@@ -3,6 +3,8 @@
 #' \code{(0028,0301)}.
 #' @param file DICOM file name
 #'
+#' @template requires
+#' @templateVar cmd dcmdump
 #' @return Character vector from header
 #' @export
 burned_annot = function(file) {

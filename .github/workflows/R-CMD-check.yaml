@@ -4,8 +4,13 @@ on:
   push:
     branches: [main, master]
   pull_request:
+  workflow_dispatch:
 
 name: R-CMD-check.yaml
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions: read-all
 
@@ -13,7 +18,7 @@ jobs:
   R-CMD-check:
     runs-on: ${{ matrix.config.os }}
 
-    name: ${{ matrix.config.os }} (${{ matrix.config.r }})
+    name: ${{ matrix.config.os }} (${{ matrix.config.r }})${{ matrix.config.no-dcmtk && ' no DCMTK' || '' }}
 
     strategy:
       fail-fast: false
@@ -24,13 +29,15 @@ jobs:
           - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release'}
           - {os: ubuntu-latest,   r: 'release'}
           - {os: ubuntu-latest,   r: 'oldrel-1'}
+          # no DCMTK: examples and tests must skip cleanly
+          - {os: ubuntu-latest,   r: 'release', no-dcmtk: true}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: r-lib/actions/setup-pandoc@v2
 
@@ -56,10 +63,16 @@ jobs:
             brew install dcmtk  
 
       - name: Install DCMTK Linux
-        if: runner.os == 'Linux'
+        if: runner.os == 'Linux' && !matrix.config.no-dcmtk
         run: |
             sudo apt-get update
             sudo apt-get install -y dcmtk             
+
+      - name: Report DCMTK
+        run: |
+          install.packages(".", repos = NULL, type = "source")
+          dcmtk::dcmtk_sitrep()
+        shell: Rscript {0}
 
       - uses: r-lib/actions/check-r-package@v2
         with:
