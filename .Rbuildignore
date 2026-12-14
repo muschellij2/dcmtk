@@ -22,3 +22,4 @@ inst/dcmtk*
 ^\\.Rproj\\.user$
 ^\.github$
 ^README\.Rmd$
+^man-roxygen$

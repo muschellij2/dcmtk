@@ -4,24 +4,24 @@
 #' @param file DICOM file name
 #' @param opts options to pass to \code{dcm2pdf}
 #' @param outfile output PDF filename
+#' @param ... additional arguments passed to \code{\link{dcmtk_cmd}},
+#' such as \code{verbose = FALSE}
 #'
+#' @template requires
+#' @templateVar cmd dcm2pdf
 #' @return Character vector of output filename
 #' @export
 dcm2pdf = function(
   file,
   opts = "",
-  outfile = NULL
-  ) {
+  outfile = NULL,
+  ...
+) {
 
   if (is.null(outfile)) {
     outfile = tempfile(fileext = ".pdf")
   }
-  file = shQuote(normalizePath(file, winslash = "/"))
-  dcmtk_cmd(
-    cmd = "dcm2pdf",
-    frontopts = opts,
-    opts = outfile,
-    file = file)
-
+  run_converter("dcm2pdf", file = file, opts = opts, outfile = outfile, ...)
+  # earlier versions returned outfile without path expansion
   return(outfile)
 }

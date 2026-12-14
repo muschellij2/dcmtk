@@ -3,7 +3,7 @@
 \name{dcmj2pnm}
 \alias{dcmj2pnm}
 \title{Convert DICOM images to PGM/PPM, PNG, JPEG or BMP using
-\code{dcmdump} from DCMTK}
+\code{dcmj2pnm} from DCMTK}
 \usage{
 dcmj2pnm(file, outfile = tempfile(fileext = ".png"), opts = "--write-png", ...)
 }
@@ -22,8 +22,24 @@ Character vector of information
 }
 \description{
 Convert DICOM images to PGM/PPM, PNG, JPEG or BMP using
-\code{dcmdump} from DCMTK
+\code{dcmj2pnm} from DCMTK
 }
+\details{
+DCMTK 3.6.9 deprecates \code{dcmj2pnm} in favor of
+\code{dcm2img}, which accepts the same options.  If \code{dcmj2pnm}
+is not installed but \code{dcm2img} is, \code{dcm2img} is used.
+}
+\section{DCMTK requirement}{
+
+This function runs the DCMTK command-line program \code{dcmj2pnm}.
+DCMTK is not bundled with this package and must be installed at the
+system level (for example \code{brew install dcmtk},
+\code{sudo apt-get install dcmtk}, or \code{choco install dcmtk}).
+See \code{\link{dcmtk_install_instructions}} for all options,
+\code{\link{dcmtk_cmd_path}} for where the package looks, and
+\code{\link{dcmtk_sitrep}} to check what was found.
+}
+
 \examples{
 if (have_dcmtk_cmd("dcmj2pnm")) {
   file = system.file("extdata", "example.dcm", package = "dcmtk")

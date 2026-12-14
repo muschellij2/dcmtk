@@ -20,7 +20,9 @@ can help failures in UTF-8 issues, but may alter the output from
 Parses a DICOM header to a \code{data.frame}
 }
 \examples{
-file = system.file("extdata", "example.dcm", package = "dcmtk")
-hdr = dcmdump(file)
-parsed = parse_hdr(hdr)
+if (have_dcmtk()) {
+  file = system.file("extdata", "example.dcm", package = "dcmtk")
+  hdr = dcmdump(file)
+  parsed = parse_hdr(hdr)
+}
 }

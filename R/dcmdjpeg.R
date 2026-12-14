@@ -6,6 +6,8 @@
 #' @param outfile output DICOM file name
 #' @param ... options passed to \code{\link{dcmtk_cmd}}
 #'
+#' @template requires
+#' @templateVar cmd dcmdjpeg
 #' @return Character output file name
 #' @export
 dcmdjpeg = function(

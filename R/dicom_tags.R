@@ -4,7 +4,7 @@
 #' header.  Not an exhaustive list, but extensive.
 #'
 #' @note Adapted from
-#' \url{http://dicom.nema.org/dicom/2013/output/chtml/part06/chapter_6.html}
+#' \url{https://dicom.nema.org/dicom/2013/output/chtml/part06/chapter_6.html}
 #'
 #' @format A \code{data.frame} with 6 columns
 #' \describe{

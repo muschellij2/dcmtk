@@ -14,6 +14,8 @@
 #' \code{--verbose}
 #' @param ... Additional arguments to add to \code{\link{dcmodify}}
 #'
+#' @template requires
+#' @templateVar cmd dcmodify
 #' @return Result of \code{dcmodify} command
 #' @export
 #' @examples \dontrun{

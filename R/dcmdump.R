@@ -6,6 +6,8 @@
 #' @param ... options passed to \code{\link{dcmtk_cmd}}, other than
 #' \code{intern}
 #'
+#' @template requires
+#' @templateVar cmd dcmdump
 #' @return Character vector of information
 #' @export
 #' @examples
@@ -19,6 +21,7 @@ dcmdump = function(file,
   suppressWarnings({
     file = normalizePath(file, winslash = "/")
   })
+  file = quote_if_needed(file)
   hdr = dcmtk_cmd(
     cmd = "dcmdump",
     file = file,
@@ -52,6 +55,7 @@ dcmdump_full = function(file,
   frontopts = paste("-q --print-all --load-short --print-filename",
                     frontopts)
   args$frontopts = frontopts
+  args$file = file
   x = do.call("dcmdump", args)
   x = enc2utf8(x)
   return(x)

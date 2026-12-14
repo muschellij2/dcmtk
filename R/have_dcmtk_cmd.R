@@ -1,7 +1,13 @@
 #' @title Logical check if a DCMTK function is available
-#' @description Uses \code{Sys.which} to check if command is in the PATH.
+#' @description \code{have_dcmtk_cmd} checks if a DCMTK command can be
+#' found (see \code{\link{dcmtk_cmd_path}} for where the package looks).
+#' \code{check_dcmtk_cmd} throws an error, with installation instructions,
+#' if it cannot.
 #' @param cmd DCMTK command name
-#' @return Logical \code{TRUE} if command is available.
+#' @return \code{have_dcmtk_cmd}: logical \code{TRUE} if command is available.
+#' \code{check_dcmtk_cmd}: invisible \code{NULL}, or an error.
+#' @seealso \code{\link{have_dcmtk}}, \code{\link{dcmtk_sitrep}},
+#' \code{\link{dcmtk_install_instructions}}
 #' @export
 #' @examples
 #' have_dcmtk_cmd("dcmodify")
@@ -19,13 +25,11 @@ check_dcmtk_cmd = function(cmd){
   run_str = paste0("DCMTK command ", cmd, " not found! ",
                    "If DCMTK not installed system wide, ",
                    "see info https://dicom.offis.de/en/dcmtk/dcmtk-tools/!")
-  if (!ret) {
-    stop(run_str)
-  } else {
-    res = dcmtk_cmd_path(cmd)
-    if (!file.exists(res)) {
-      stop(run_str)
-    }
+  if (!ret || !file.exists(dcmtk_cmd_path(cmd))) {
+    extra = tryCatch(
+      dcmtk_install_instructions(quiet = TRUE),
+      error = function(e) character(0))
+    stop(paste(c(run_str, "", extra), collapse = "\n"))
   }
   return(invisible(NULL))
 }

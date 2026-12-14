@@ -15,11 +15,15 @@
 #' @param path if \code{recursive = TRUE}, then this will the path scanned.
 #' @param ... passed to \code{\link{dcmdump}}
 #'
+#' @template requires
+#' @templateVar cmd dcmdump
 #' @return Character vector of header information
 #' @export
 #' @examples
-#' file = system.file("extdata", "example.dcm", package = "dcmtk")
-#' read_dicom_header(file)
+#' if (have_dcmtk()) {
+#'   file = system.file("extdata", "example.dcm", package = "dcmtk")
+#'   read_dicom_header(file)
+#' }
 read_dicom_header = function(
     file = "*.dcm",
     replace_names = FALSE,

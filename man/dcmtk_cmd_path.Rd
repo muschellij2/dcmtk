@@ -10,13 +10,42 @@ dcmtk_cmd_path(cmd)
 \item{cmd}{DCMTK command name}
 }
 \value{
-Logical \code{TRUE} if command is available.
+Character path to the command, or \code{""} if it is not found.
 }
 \description{
-Uses \code{Sys.which} to check if command is in the PATH.
+Locates a DCMTK command-line program.  The package does not
+install DCMTK itself; it finds a system-level installation.
+}
+\details{
+Locations are searched in this order, and the first match wins:
+\enumerate{
+\item the \code{PATH}, via \code{\link{Sys.which}};
+\item \code{getOption("dcmtk.path")}, as \code{<dcmtk.path>/bin/<cmd>}
+(or, if that does not exist, \code{<dcmtk.path>/<cmd>});
+\item a \code{bin} folder inside the installed \pkg{dcmtk} package
+(left by \code{install_dcmtk()} in versions before 0.8.0);
+\item the \code{DCMTK_HOME} and \code{DCMTK_PATH} environment variables
+(as \code{<dir>/bin/<cmd>} or \code{<dir>/<cmd>});
+\item standard install locations for the platform, such as Homebrew
+(\file{/opt/homebrew/bin}, \file{/usr/local/bin}), MacPorts
+(\file{/opt/local/bin}), Linux packages (\file{/usr/bin}), Linuxbrew,
+an active conda environment (\code{CONDA_PREFIX}), Chocolatey,
+and \file{C:/Program Files/DCMTK*} on Windows.
+}
+Steps 1--3 are exactly the lookups used by earlier versions of the package,
+so any command found before is found at the same path.  Steps 4 and 5 only
+run when the earlier steps fail.  They help most when R is launched
+from a GUI such as RStudio on macOS, which often does not inherit the shell
+\code{PATH}.
 }
 \examples{
+dcmtk_cmd_path("dcmdump")
 if (have_dcmtk_cmd("dcmodify")) {
    dcmtk_cmd("dcmodify")
 }
+}
+\seealso{
+\code{\link{dcmtk_sitrep}} for a summary of the DCMTK installation
+that was found, and \code{\link{dcmtk_install_instructions}} for how to
+install DCMTK.
 }

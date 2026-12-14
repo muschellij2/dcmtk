@@ -4,7 +4,7 @@
 \alias{dcmcrle}
 \title{Encode DICOM with RLE}
 \usage{
-dcmcrle(file, opts = "", outfile = NULL)
+dcmcrle(file, opts = "", outfile = NULL, ...)
 }
 \arguments{
 \item{file}{DICOM file name}
@@ -12,6 +12,9 @@ dcmcrle(file, opts = "", outfile = NULL)
 \item{opts}{options to pass to \code{dcmcrle}}
 
 \item{outfile}{output DICOM filename}
+
+\item{...}{additional arguments passed to \code{\link{dcmtk_cmd}},
+such as \code{verbose = FALSE}}
 }
 \value{
 Character vector of output filename
@@ -20,3 +23,14 @@ Character vector of output filename
 Wrapper of \code{dcmcrle} from DCMTK to
 encode DICOM with run-length encoding
 }
+\section{DCMTK requirement}{
+
+This function runs the DCMTK command-line program \code{dcmcrle}.
+DCMTK is not bundled with this package and must be installed at the
+system level (for example \code{brew install dcmtk},
+\code{sudo apt-get install dcmtk}, or \code{choco install dcmtk}).
+See \code{\link{dcmtk_install_instructions}} for all options,
+\code{\link{dcmtk_cmd_path}} for where the package looks, and
+\code{\link{dcmtk_sitrep}} to check what was found.
+}
+

@@ -4,25 +4,22 @@
 #' @param file DICOM file name
 #' @param opts options to pass to \code{dcm2xml}
 #' @param outfile output XML filename
+#' @param ... additional arguments passed to \code{\link{dcmtk_cmd}},
+#' such as \code{verbose = FALSE}
 #'
+#' @template requires
+#' @templateVar cmd dcm2xml
 #' @return Character vector of output filename
 #' @export
 dcm2xml = function(
   file,
   opts = "",
-  outfile = NULL
+  outfile = NULL,
+  ...
 ) {
 
   if (is.null(outfile)) {
     outfile = tempfile(fileext = ".xml")
   }
-  outfile = path.expand(outfile)
-  file = shQuote(normalizePath(file, winslash = "/"))
-  dcmtk_cmd(
-    cmd = "dcm2xml",
-    frontopts = opts,
-    opts = outfile,
-    file = file)
-
-  return(outfile)
+  run_converter("dcm2xml", file = file, opts = opts, outfile = outfile, ...)
 }

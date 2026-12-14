@@ -10,6 +10,8 @@
 #' @param date_tags tags to modify
 #'
 #' @note If no tags are changed, then a warning will be printed.
+#' @template requires
+#' @templateVar cmd dcmodify
 #' @return Output filename
 #' @export
 #' @examples \dontrun{
