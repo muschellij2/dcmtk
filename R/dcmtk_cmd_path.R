@@ -182,5 +182,11 @@ dcmtk_standard_dirs = function(sysname = dcmtk_sysname()) {
       file.path(home, ".local", "bin")
     )
   }
-  unique(normalizePath(dirs, winslash = "/", mustWork = FALSE))
+  dirs = unique(dirs[!is.na(dirs) & nzchar(dirs)])
+  # only Windows paths need normalizing (backslashes); normalizing POSIX
+  # paths on Windows would prepend a drive letter
+  if (sysname %in% "windows") {
+    dirs = unique(normalizePath(dirs, winslash = "/", mustWork = FALSE))
+  }
+  dirs
 }
